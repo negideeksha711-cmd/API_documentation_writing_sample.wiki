@@ -12,6 +12,7 @@ This is the technical writing portfolio of Deeksha Negi.
 - [Endpoint](#endpoint)
 - [Parameters](#parameters)
 - [Responses](#responses)
+7. [Try it Yourself !](try-it-yourself-)
 
 ## Introduction
 **What is Stripe?**  
@@ -49,6 +50,7 @@ The Stripe API uses Bearer Token Authentication.
 All API requests must include your secret API key in the request header.  
 
 ## Requests and Responses of the Stripe API
+
 **Requests**  
 The Stripe API supports standard HTTP methods:
 
@@ -157,6 +159,15 @@ Response:
         "param": "parameter1",
         "request_log_url": "https://dashboard.stripe.com/test/logs/req_tGVbGN9XvRtHxj?t=1759913139",
         "type": "invalid_request_error"`
+
+## Try It Yourself !
+
+Using cURL:
+
+`curl https://api.stripe.com/v1/balance \
+  -u sk_test_YOUR_SECRET_KEY_HERE:`
+
+Note: Replace `sk_test_YOUR_SECRET_KEY_HERE` with your own Stripe test secret key.
 
 
 
