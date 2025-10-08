@@ -1,38 +1,105 @@
 This is the technical writing portfolio of Deeksha Negi.
 
-# Sample Stripe API Documentation
+# Stripe API Documentation
+
+## Table of Contents:
+1. [Introduction](#introduction)
+2. [Connecting to the Stripe API](#how-to-connect-to-the-stripe-api)
+3. [Authentication](#how-to-authenticate-to-the-stripe-api)
+4. [Requests and Responses](#requests-and-responses-of-the-stripe-api)
+5. [Functionality](#functionality)
+6. [Balance Operations](#balance)
+- [Endpoint](#endpoint)
+- [Parameters](#parameters)
+- [Responses](#responses)
+
 ## Introduction
- -> What is Stripe; What's this API all about; Use this API for ... finance management of online stores...
-## How to Connect to the Stripe API
-... To connect to the Stripe API, you need to use the https://api.stripe.com
-You also need to register for an account on stripe.com to be able to get full access...
+**What is Stripe?**  
+Stripe is a powerful online payment processing platform that allows developers and businesses to manage transactions, accept payments, and handle financial operations through a secure API.
+
+
+**What's this API all about?**  
+The Stripe API is organized around [REST](http://en.wikipedia.org/wiki/Representational_State_Transfer). It uses resource-oriented URLs, accepts [form-encoded](https://en.wikipedia.org/wiki/POST_(HTTP)#Use_for_submitting_web_forms) request bodies, returns [JSON-encoded](http://www.json.org/) responses, and uses standard HTTP response codes, authentication, and verbs.
+
+You can use the Stripe API in test mode, which doesn’t affect your live data or banking operations. The API key you use to [authenticate](https://docs.stripe.com/api/authentication) the request determines whether the request is live mode or test mode.
+
+Use this API to check available and pending balances in your Stripe account — useful for tracking funds from online store transactions or service payments.
+
+
+## How to Connect to the Stripe API  
+To connect to the Stripe API, use this base URL:  
+`https://api.stripe.com`  
+You must create an account on [stripe.com](https://stripe.com/) to access your API keys which give you access to the Stripe dashboard and test environment.
 
 ## How to Authenticate to the Stripe API?
-go there...do that ... obtain the API Key.
-Stripe API support the following types of authentication:
-- bearer token ...
-give an example how it may look like:
-Authorization: Bearer sk_test_51SFV6VRsCdpvk75QHJQVOnXEoWAvY1qy848rO4Z6TugoFfJGD084Ia0e5yrGtc9BJhd2eVYGlMIs1SisRwRKdznm001slonKBU"
+The Stripe API uses [API keys](https://docs.stripe.com/keys) to authenticate requests. 
+You can view and manage your API keys in the [Stripe Dashboard](https://dashboard.stripe.com/login?redirect=/apikeys).
+- Test mode secret keys have the prefix `sk_test_`
+- Live mode secret keys have the prefix `sk_live_`  
+
+Alternatively, you can use [restricted API keys](https://docs.stripe.com/keys#limit-access) for granular permissions.
+
+Your API keys carry many privileges, so be sure to keep them secure!  Do not share your secret API keys in publicly accessible areas such as GitHub, client-side code, and so forth.
+
+All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.  
+
+The Stripe API uses Bearer Token Authentication.  
+
+All API requests must include your secret API key in the request header.  
+`Authorization: Bearer` `sk_test_51SF...`
 
 ## Requests and Responses of the Stripe API
-What are the requests you can use...
-What can you expect as a response...
+**Requests**  
+The Stripe API supports standard HTTP methods:
+
+`GET` — Retrieve data
+
+`POST` — Create new records
+
+`DELETE` — Remove existing records
+
+**Responses**  
+
+The Stripe API returns JSON objects and uses conventional HTTP response codes to indicate the success or failure of an API request. 
+In general: Codes in the _2xx_ range indicate success. Codes in the _4xx_ range indicate an error that failed given the information provided.
+
+Code | Meaning | Description
+-- | -- | --
+200 | OK | Request succeeded
+201 | Created | Resource created successfully
+400 | Bad Request | Invalid Parameters
+401 | Unauthorized | Invalid API key
+404 | Not Found | Resource does not exist
 
 ## Functionality
-What can one do using Stripe API?
-As a developer using the Stripe API:
+
+As a developer using the Stripe API, you can:
 - Check balance on a credit card
-- ... 
-### Balance
-You can use the balance requests to find out what's the amount available on a credit card...
+- Manage customers
+- Handle payments and refunds
+- Generate invoices
+- Retrieve transaction history
 
-`GET` operation is possible only for this request!
-End-point for this operation:
-`{{baseUrl}}/v1/balance`
+## Balance  
+You can use the balance requests to find out what's the amount available on a credit card.  
+Only `GET` operation is possible for this request!  
 
-Responses will return standard codes
+### Endpoints
 
-Response Code `200: OK`
+Endpoint for this operation:
+`GET` `{{baseUrl}}/v1/balance`
+
+
+### Parameters
+
+None - The _`/v1/balance`_ endpoint does not accept any query or body parameters. Adding any parameters will result in a 400 Bad Request.
+
+
+### Responses 
+
+#### Success Response Example 
+
+Response Code: `200 OK`
 
 `{
     "object": "balance",
@@ -70,3 +137,27 @@ Response Code `200: OK`
         ]
     }
 }`
+
+
+####Error Response Example
+
+Response Code: `400 Bad Request`  
+If any [parameters](#parameters) is added to the request, Stripe returns a 400 Bad Request error.
+
+Invalid Example:
+
+`GET {{baseUrl}}/v1/balance?parameter1=test`
+
+Response:
+`{
+    "error": {
+        "code": "parameter_unknown",
+        "doc_url": "https://stripe.com/docs/error-codes/parameter-unknown",
+        "message": "Received unknown parameter: parameter1",
+        "param": "parameter1",
+        "request_log_url": "https://dashboard.stripe.com/test/logs/req_tGVbGN9XvRtHxj?t=1759913139",
+        "type": "invalid_request_error"`
+
+
+
+
