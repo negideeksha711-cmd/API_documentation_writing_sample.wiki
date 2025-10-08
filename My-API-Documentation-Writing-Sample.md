@@ -44,9 +44,9 @@ Your API keys carry many privileges, so be sure to keep them secure!  Do not sha
 All API requests must be made over [HTTPS](http://en.wikipedia.org/wiki/HTTP_Secure). Calls made over plain HTTP will fail. API requests without authentication will also fail.  
 
 The Stripe API uses Bearer Token Authentication.  
+`Authorization: Bearer` `sk_test_51SF...`
 
 All API requests must include your secret API key in the request header.  
-`Authorization: Bearer` `sk_test_51SF...`
 
 ## Requests and Responses of the Stripe API
 **Requests**  
